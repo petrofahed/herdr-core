@@ -735,6 +735,9 @@ fn interrupt_is_ctrl_c_the_program_takes() {
     wait_until("ping stopped", || s.json(&["get", &t])["state"] == "finished");
 }
 
+#[path = "windows/holder_restarts.rs"]
+mod holder_restarts;
+
 #[test]
 fn planned_restarts_preserve_the_environment_for_new_terminals() {
     let s = Session::new();

@@ -259,6 +259,11 @@ pub struct Listener {
     next: std::sync::Mutex<Option<Pipe>>,
 }
 
+#[path = "windows_holders.rs"]
+mod holders;
+pub use holders::check_socket;
+pub(crate) use holders::{holder_endpoints, holder_log_processes, holder_peer_identity, holder_socket};
+
 pub fn may_autostart(explicit: bool) -> Result<(), crate::rpc::RpcError> {
     if explicit { Ok(()) } else { super::windows_session::check_autostart() }
 }
